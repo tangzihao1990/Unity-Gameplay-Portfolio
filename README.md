@@ -2,7 +2,9 @@
 
 唐子浩 / Alan · Unity 2022.3 · Windows x64
 
-[进入 Releases 下载试玩与音效资料](https://github.com/tangzihao1990/Unity-Gameplay-Portfolio/releases)
+[进入 Releases 下载完整试玩包](https://github.com/tangzihao1990/Unity-Gameplay-Portfolio/releases) · [查看音效选型及试听](audio/)
+
+若 Releases 下载暂不可用，可以通过仓库的 Code → Download ZIP 一次下载全部内容，解压后双击 `Assemble-Demos.cmd`。脚本在 `PlayableDemos/` 中还原两个原始 ZIP，并校验 SHA-256；不连接网络、不安装软件。
 
 ## 深潮 TideLock (1.1.1)
 
@@ -20,7 +22,7 @@
 
 ### 打击音效的选择与取舍
 
-下载 `RiftBlade-Audio-Design.zip`，按编号试听。
+下载 [RiftBlade-Audio-Design.zip](audio/RiftBlade-Audio-Design.zip)，按编号试听。
 
 | 试听文件 | 内容 |
 | --- | --- |

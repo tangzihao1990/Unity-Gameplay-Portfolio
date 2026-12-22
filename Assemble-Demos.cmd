@@ -1,0 +1,6 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $names=@('TideLock-1.1.1-Windows-x64.zip','RiftBlade-0.5.1-Windows-x64.zip'); $hashes=@('73b18db60b857af2cdad48d3ee3ee2e7ea329c4754e5a3261035f11bab5d6bf3','2cce35128feb2ed35ad0094677aaf0fc1d6e1a4f0003f4c2c9b461edcdae2d2c'); New-Item -ItemType Directory -Path 'PlayableDemos' -Force | Out-Null; for($i=0;$i -lt $names.Count;$i++){ $name=$names[$i]; $target=Join-Path 'PlayableDemos' $name; $parts=@(Get-ChildItem -LiteralPath 'build-parts' -File | Where-Object Name -Like ($name+'.part*') | Sort-Object Name); if($parts.Count -eq 0){throw ('Missing parts: '+$name)}; $dest=[IO.File]::Create((Join-Path (Get-Location).Path $target)); try{foreach($part in $parts){$src=[IO.File]::OpenRead($part.FullName);try{$src.CopyTo($dest)}finally{$src.Dispose()}}}finally{$dest.Dispose()}; if((Get-FileHash -Algorithm SHA256 -LiteralPath $target).Hash.ToLowerInvariant() -ne $hashes[$i]){throw ('SHA256 mismatch: '+$name)}; Write-Host ('Verified: '+$target) }; Write-Host 'Done. Extract each ZIP and run the matching EXE.'"
+if errorlevel 1 echo Reconstruction failed. Download the complete repository again.
+pause
